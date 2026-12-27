@@ -1,0 +1,22 @@
+ select --JJLSH 借据号,
+    DATA_DT 取数日期,
+    ACCOUNT_NO 账号,
+    AS_OF_DATE 日期,
+    GL_ACCOUNT_ID 业务代号,
+     ORG_UNIT_ID 机构,
+     CUSTOMER_ID 客户号,
+     ISO_CURRENCY_CD 币种,
+     ORIGINATION_DATE 起息日,
+      MATURITY_DATE 到期日, ORG_TERM 原始期限, ORG_TERM_MULT 原始期限单位,
+      case when as_of_date='20260324' then CUR_BOOK_BAL else 0 end 余额,
+      TOTAL_AMT_MTH 当月累计余额,
+       CUR_NET_RATE 对客利率，
+      DAILY_INTEREST 当日对客利息,
+       ACCRUED_INTEREST 月累计对客利息,
+       SICTYPE 债券类型 ,
+       TRANSFER_RATE FTP利率,
+        FINALLY_TRANSFER_RATE 最终FTP利率,
+         PRICING_INCENTIVE_RATE,
+          DAILY_INTEREST_FTP 当日FTP利息,
+       TRANSFER_INTEREST 月累计FTP利息,  DATA_SOURCE 数据源, YWTX 业务条线, TXMC 条线名称,  DAILY_INTEREST_ATAX 当日税后对客利息, ACCRUED_INTEREST_ATAX  月累计税后对客利息
+      from  odsetl.ftp_his_all_fsi_records_n@odsdb c where org_unit_id='9907' and gl_account_id ='141012004'
